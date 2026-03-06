@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: enlytical-whatsapp-webhook
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: VERIFY_TOKEN
+        value: enlytical_webhook_secret   # change this to anything secret
